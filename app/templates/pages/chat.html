@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% from "_macros.html" import head %}
+{% block bodyclass %}app-page{% endblock %}
+{% block mainclass %}flush{% endblock %}
+{% block content %}
+<div class="chat-app">
+  <aside class="conv" aria-label="Conversations">
+    <div class="conv-head"><button class="btn btn-ghost btn-sm" data-new-chat type="button">{{ icon('plus','i-sm') }}New chat</button></div>
+    <div class="conv-list" id="conv-list"></div>
+  </aside>
+  {% set mode = 'full' %}{% include "partials/chat.html" %}
+</div>
+<div class="scrim" id="hist-scrim"></div>
+<aside class="conv-sheet" id="conv-sheet" aria-label="Conversations"><div class="conv-head"><button class="btn btn-ghost btn-sm" data-new-chat type="button">{{ icon('plus','i-sm') }}New chat</button><button class="icon-btn sm" id="hist-close" type="button" aria-label="Close">{{ icon('x') }}</button></div><div class="conv-list" id="conv-list-m"></div></aside>
+{% endblock %}

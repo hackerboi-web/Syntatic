@@ -1,0 +1,22 @@
+<div class="chat-main" id="chat" data-mode="{{ mode }}">
+  <div class="chat-bar">
+    {% if mode == 'full' %}<button class="icon-btn sm hist-btn" id="hist-btn" type="button" aria-label="Conversations">{{ icon('history') }}</button>{% endif %}
+    <div class="title" id="chat-title">New chat</div>
+    <button class="btn btn-ghost btn-sm" id="new-chat" type="button">{{ icon('plus','i-sm') }}New chat</button>
+  </div>
+  <div class="msgs" id="msgs" aria-live="polite" tabindex="-1"><div class="msgs-in" id="msgs-in"></div></div>
+  <button class="icon-btn to-bottom" id="to-bottom" type="button" aria-label="Scroll to latest">{{ icon('arrow-down') }}</button>
+  <div class="composer">
+    <div class="composer-box">
+      <label class="sr-only" for="input">Message</label>
+      <textarea id="input" rows="1" placeholder="Message Orbitix" maxlength="8000" enterkeyhint="send"></textarea>
+      <div class="composer-row">
+        {% if mode == 'full' %}<div class="dd" id="model-dd" data-select="model" data-kind="chat" data-up></div>{% endif %}
+        <span class="grow"></span>
+        <button class="send-btn stop" id="stop" type="button" aria-label="Stop" hidden>{{ icon('stop','i-sm') }}</button>
+        <button class="send-btn" id="send" type="button" aria-label="Send">{{ icon('arrow-up') }}</button>
+      </div>
+    </div>
+    <p class="note">Orbitix can make mistakes. Check important information.</p>
+  </div>
+</div>

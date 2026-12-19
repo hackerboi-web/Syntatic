@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% from "_macros.html" import head, offer, steps %}
+{% block content %}
+{{ head("Naylorized Creations", "Personalised coasters, slate, glasses and more, made to order.") }}
+<div class="offer">{% for p in c["items"] %}{{ offer(p) }}{% endfor %}</div>
+<section class="section"><div class="section-head"><h2>Two ways to personalise</h2></div>
+<div class="two">{% for m in c.methods %}<article class="card" data-reveal style="--i:{{ loop.index0 }}">{{ icon(m.icon,'i-lg') }}<h3>{{ m.name }}</h3><p>{{ m.text }}</p></article>{% endfor %}</div></section>
+<section class="section"><h2 style="margin-bottom:var(--s-4)">How it works</h2>{{ steps(c.steps) }}
+  <div class="note-band" data-reveal>{{ icon('tag') }}<p><strong>Prices.</strong> {{ payment_note }}</p></div></section>
+<section class="section" id="enquire"><h2 style="margin-bottom:var(--s-4)">Order or ask a question</h2>
+<form class="panel form-card" data-form="/api/enquiry" data-success="Thank you. We will be in touch soon." data-reveal>
+  <input type="hidden" name="topic" value="creations">
+  <div class="row"><div class="field"><label for="name">Your name</label><input id="name" name="name" required maxlength="80" autocomplete="name"></div>
+  <div class="field"><label for="contact">Phone or email</label><input id="contact" name="contact" required maxlength="120" autocomplete="email"></div></div>
+  <div class="row"><div class="field"><label for="item">Item</label><select id="item" name="item">{% for p in c["items"] %}<option>{{ p.name }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="method">Method</label><select id="method" name="method"><option>Not sure, advise me</option>{% for m in c.methods %}<option>{{ m.name }}</option>{% endfor %}</select></div></div>
+  <div class="row"><div class="field"><label for="quantity">How many <span class="faint">(optional)</span></label><input id="quantity" name="quantity" maxlength="40" inputmode="numeric"></div>
+  <div class="field"><label for="needed_by">Needed by <span class="faint">(optional)</span></label><input id="needed_by" name="needed_by" maxlength="60"></div></div>
+  <div class="field"><label for="details">What should go on it?</label><textarea id="details" name="details" maxlength="1800" placeholder="Names, dates, wording, logo or artwork..."></textarea></div>
+  <button class="btn btn-primary btn-lg" type="submit">Send enquiry</button>
+</form></section>
+{% endblock %}

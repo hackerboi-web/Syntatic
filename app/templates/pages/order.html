@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% from "_macros.html" import head, field, kind_label %}
+{% block content %}
+{{ head("Order a Discord bot", "Tell us what you need. We will reply with a quote and timeline.", "Discord Services", "/discord") }}
+<form class="panel form-card" data-form="/api/order" data-success="Order sent. We will be in touch." data-reveal>
+  <div class="row"><div class="field"><label for="name">Your name</label><input id="name" name="name" required maxlength="80" autocomplete="name"></div>
+  <div class="field"><label for="contact">Discord or email</label><input id="contact" name="contact" required maxlength="120" autocomplete="email" placeholder="user#0000 or you@example.com"></div></div>
+  <div class="row"><div class="field"><label for="type">Bot type</label><select id="type" name="type">{% for b in bot_types %}<option>{{ b }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="budget">Budget <span class="faint">(optional)</span></label><input id="budget" name="budget" maxlength="40" placeholder="e.g. £50"></div></div>
+  <div class="field"><label for="brief">What should it do?</label><textarea id="brief" name="brief" required maxlength="1800" placeholder="Commands, features, the server it is for..."></textarea></div>
+  <button class="btn btn-primary btn-lg" type="submit">Send order</button>
+</form>
+{% endblock %}

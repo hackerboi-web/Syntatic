@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% from "_macros.html" import head %}
+{% block mainclass %}bar-page{% endblock %}
+{% block content %}
+<div class="bar-body" id="bar-body"{% if not bar_open %} inert aria-hidden="true"{% endif %}>
+  {{ head("Shems Bar", "Our home bar. Pick your drinks, place an order and we will bring it over.") }}
+  <section class="picks" id="picks" aria-labelledby="picks-title" hidden>
+    <div class="section-head"><h2 id="picks-title">Tonight's picks</h2><p id="picks-note"></p></div>
+    <div class="picks-row" id="picks-row"></div>
+  </section>
+  <div class="bar-grid">
+    <div id="menu" class="menu" aria-live="polite">
+      {% for i in range(4) %}<div class="skeleton" style="height:4.5rem;border-radius:var(--r-md);margin-bottom:var(--s-3)"></div>{% endfor %}
+    </div>
+    <aside class="cart panel" id="cart" aria-labelledby="cart-title"></aside>
+  </div>
+  <button class="cart-fab btn btn-primary btn-lg" id="cart-fab" type="button" hidden></button>
+</div>
+<div class="closed-veil{% if not bar_open %} on{% endif %}" id="veil" role="status" aria-live="polite">
+  <div class="closed-card">{{ icon('lock','i-lg') }}<h2>The bar is closed</h2><p>Nothing can be ordered right now. Check back when we open.</p></div>
+</div>
+{% endblock %}
+{% block data %}<script type="application/json" id="data-bar">{{ bar_data|tojson }}</script>{% endblock %}

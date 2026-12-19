@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% from "_macros.html" import head, field, kind_label %}
+{% block content %}
+{{ head("Text to Speech", "Turn text into natural, expressive speech with Orbitix Voice.", "Orbitix AI", "/orbitix/chat") }}
+<div class="tool">
+  <form class="panel" id="tts-form" data-reveal>
+    <div class="field"><label for="text">Text</label><textarea id="text" maxlength="2000" required placeholder="Type or paste what you want to hear."></textarea><div class="counter"><span id="tts-hint">English only</span><span class="nums"><span id="tts-count">0</span> / 2000</span></div></div>
+    <div class="row"><div class="field"><label>Model</label><div class="dd" id="model-dd" data-select="model" data-kind="tts" style="display:block"></div></div>
+    <div class="field"><label>Voice</label><div class="dd" id="voice-dd" data-select="voice" style="display:block"></div></div></div>
+    <button class="btn btn-primary btn-lg" id="tts-go" type="submit">{{ icon('volume') }}Generate speech</button>
+  </form>
+  <div class="stack" id="tts-out" data-reveal style="--i:1">
+    <div class="empty">{{ icon('volume') }}<p style="margin:0">Your audio will appear here.</p></div>
+  </div>
+</div>
+{% endblock %}

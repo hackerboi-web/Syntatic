@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% from "_macros.html" import head, offer, steps %}
+{% block content %}
+{{ head("Photo Booth Hire", "A real photo booth at your party or event. Every photo is printed there and then.") }}
+<section><h2 style="margin-bottom:var(--s-4)">Choose your booth</h2>
+<div class="offer">{% for o in c.options %}{{ offer(o) }}{% endfor %}</div></section>
+<section class="section"><div class="section-head"><h2>Included</h2></div>
+<ul class="ul-plain prose" data-reveal>{% for i in c.included %}<li>{{ i }}</li>{% endfor %}</ul></section>
+<section class="section"><div class="section-head"><h2>Optional extras</h2><p>Add any of these to your booking.</p></div>
+<div class="offer">{% for a in c.addons %}{{ offer(a) }}{% endfor %}{{ offer(c.extra_hours) }}</div>
+<div class="note-band" style="margin-top:var(--s-5)" data-reveal>{{ icon('clock') }}<p><strong>Minimum hire is {{ c.min_hours }} hours.</strong> Anything beyond that costs extra. {{ payment_note }}</p></div></section>
+<section class="section"><h2 style="margin-bottom:var(--s-4)">How it works</h2>{{ steps(c.steps) }}</section>
+<section class="section" id="enquire"><h2 style="margin-bottom:var(--s-4)">Check a date</h2>
+<form class="panel form-card" data-form="/api/enquiry" data-success="Thank you. We will check the date and get back to you." data-reveal>
+  <input type="hidden" name="topic" value="booth">
+  <div class="row"><div class="field"><label for="name">Your name</label><input id="name" name="name" required maxlength="80" autocomplete="name"></div>
+  <div class="field"><label for="contact">Phone or email</label><input id="contact" name="contact" required maxlength="120" autocomplete="email"></div></div>
+  <div class="row"><div class="field"><label for="option">Booth</label><select id="option" name="option"><option>Not sure yet</option>{% for o in c.options %}<option>{{ o.name }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="event_date">Event date</label><input id="event_date" name="event_date" type="date" required></div></div>
+  <div class="row"><div class="field"><label for="location">Venue or town</label><input id="location" name="location" required maxlength="120"></div>
+  <div class="field"><label for="hours">Hours <span class="faint">(minimum {{ c.min_hours }})</span></label><input id="hours" name="hours" type="number" min="{{ c.min_hours }}" max="12" value="{{ c.min_hours }}" inputmode="numeric"></div></div>
+  <fieldset class="field" style="border:0;padding:0;margin:0"><legend>Extras</legend>
+    <div class="checks">{% for a in c.addons %}<label class="switch"><input type="checkbox" name="addons" value="{{ a.name }}"> {{ a.name }}</label>{% endfor %}</div></fieldset>
+  <div class="field"><label for="details">Anything else? <span class="faint">(optional)</span></label><textarea id="details" name="details" maxlength="1800" placeholder="Type of event, number of guests, questions..."></textarea></div>
+  <button class="btn btn-primary btn-lg" type="submit">Send enquiry</button>
+</form></section>
+{% endblock %}

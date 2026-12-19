@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% from "_macros.html" import head %}
+{% block content %}
+{% if not is_admin %}
+<div class="auth"><form class="panel" id="login-form" data-reveal>
+  <h1 style="font-size:var(--t-2xl);margin-bottom:var(--s-4)">Bar admin</h1>
+  <div class="field"><label for="pw">Password</label><input id="pw" name="password" type="password" required autocomplete="current-password" autofocus></div>
+  <button class="btn btn-primary" type="submit" style="width:100%">Sign in</button>
+</form></div>
+{% else %}
+{{ head("Bar admin", "Open the bar, watch orders and manage stock.") }}
+<div class="admin-top panel">
+  <label class="switch big"><input type="checkbox" id="open-switch"> <span id="open-label">Closed</span></label>
+  <p class="hint" id="picks-now"></p>
+  <button class="btn btn-ghost btn-sm" id="logout" type="button">Sign out</button>
+</div>
+<div class="tabs" role="tablist" aria-label="Admin sections">
+  <button class="tab on" role="tab" id="tab-orders" aria-selected="true" aria-controls="pane-orders" type="button">Orders <span class="chip" id="orders-count">0</span></button>
+  <button class="tab" role="tab" id="tab-menu" aria-selected="false" aria-controls="pane-menu" type="button">Menu and stock</button>
+</div>
+<section id="pane-orders" role="tabpanel" aria-labelledby="tab-orders"><div id="orders" class="stack"></div></section>
+<section id="pane-menu" role="tabpanel" aria-labelledby="tab-menu" hidden>
+  <div class="stack" id="menu-admin"></div>
+</section>
+<script type="application/json" id="data-admin">{{ {'categories': categories, 'statuses': statuses}|tojson }}</script>
+{% endif %}
+{% endblock %}

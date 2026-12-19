@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% from "_macros.html" import head, field, kind_label %}
+{% block content %}
+{{ head("FAQ", "Answers to the questions we hear most.") }}
+{% for group, items in faq %}
+<section class="section" style="padding-top:{{ 'var(--s-2)' if loop.first else 'var(--s-7)' }}" data-reveal>
+  <h2 style="font-size:var(--t-xl);margin-bottom:var(--s-4)">{{ group }}</h2>
+  <div class="acc" data-acc>{% for q, a in items %}
+    <div class="acc-item"><button type="button" aria-expanded="false">{{ q }}{{ icon('plus') }}</button><div class="acc-body"><div><p>{{ a }}</p></div></div></div>{% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% endblock %}

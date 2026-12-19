@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="err-page">
+  <div class="err-code">{{ code }}</div>
+  <h1>{{ title }}</h1>
+  <p class="lead">{{ message }}</p>
+  <div class="cluster"><a class="btn btn-primary" href="/">Go home</a><a class="btn btn-ghost" href="/support">Contact support</a></div>
+</div>
+{% endblock %}

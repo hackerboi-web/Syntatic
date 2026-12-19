@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% from "_macros.html" import head, field, kind_label %}
+{% block content %}
+{{ head("Pricing", "Start free. Upgrade when you need more.") }}
+<div class="plans">
+{% for p in plans %}
+<article class="plan{{ ' featured' if p.featured }}" data-reveal style="--i:{{ loop.index0 }}">
+  <h2>{{ p.name }}{% if p.featured %} <span class="chip gold">Popular</span>{% endif %}</h2>
+  <div class="price">{{ p.price }}<small>{{ p.per }}</small></div>
+  <ul class="ul-plain">{% for f in p.features %}<li>{{ f }}</li>{% endfor %}</ul>
+  <a class="btn {{ 'btn-gold' if p.featured else 'btn-ghost' }}" href="{{ p.href }}">{{ p.cta }}</a>
+</article>{% endfor %}
+</div>
+<p class="hint" style="margin-top:var(--s-4)">Prices shown are placeholders until online checkout opens. Limits: guests {{ limits.guest }}, Free {{ limits.free }}, Plus {{ limits.plus }}, Pro {{ limits.pro }} chat messages per hour.</p>
+{% endblock %}

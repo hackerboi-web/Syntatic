@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{% if page_title and page != 'home' %}{{ page_title }} · {% endif %}{{ site.name }}</title>
+{% if noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
+<meta name="description" content="{{ description or site.description }}">
+<meta name="theme-color" content="#0c0a17">
+<meta name="color-scheme" content="dark">
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<meta name="icons" content="{{ asset('img/icons.svg') }}">
+<meta property="og:title" content="{{ page_title or site.name }}">
+<meta property="og:description" content="{{ description or site.description }}">
+<meta property="og:image" content="{{ asset('img/icon-512.png') }}">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="{{ asset('img/icon-192.png') }}" type="image/png">
+<link rel="apple-touch-icon" href="{{ asset('img/apple-touch-icon.png') }}">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="{{ asset('fonts/inter-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ asset('fonts/playfair-700.woff2') }}" as="font" type="font/woff2" crossorigin>
+{% for f in ['tokens','base','shell','pages'] %}<link rel="stylesheet" href="{{ asset('css/' ~ f ~ '.css') }}">
+{% endfor %}<script src="{{ asset('js/boot.js') }}"></script>
+{% block head %}{% endblock %}
+</head>
+<body data-page="{{ page }}" class="{% block bodyclass %}{% endblock %}">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+{% include "partials/sidebar.html" %}
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+<div class="main-col">
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">{{ icon('menu') }}</button>
+    <a class="brand" href="/" aria-label="Syntatic home"><img src="{{ asset('img/logo.png') }}" alt="" width="32" height="32">Syntatic</a>
+    <button class="search-btn" id="palette-btn" type="button" aria-label="Search pages">{{ icon('search','i-sm') }}<span class="lbl">Search pages</span><kbd>Ctrl K</kbd></button>
+  </header>
+  <main id="main" class="{% block mainclass %}{% endblock %}" tabindex="-1">{% block content %}{% endblock %}</main>
+  {% if not self.bodyclass()|trim %}{% include "partials/footer.html" %}{% endif %}
+</div>
+</div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<script type="application/json" id="data-models">{{ pub|tojson }}</script>
+<script type="application/json" id="data-nav">{{ nav|tojson }}</script>
+<script type="application/json" id="data-user">{{ {'in': user is not none, 'plan': (user['plan'] if user else 'guest')}|tojson }}</script>
+{% block data %}{% endblock %}
+<script type="module" src="{{ asset('js/app.js') }}"></script>
+</body>
+</html>

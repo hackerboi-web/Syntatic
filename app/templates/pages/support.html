@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% from "_macros.html" import head, field, kind_label %}
+{% block content %}
+{{ head("Support", "Questions, bug reports or account upgrades. We read everything.") }}
+<div class="two">
+<form class="panel" data-form="/api/support" data-success="Message sent. Thank you." data-reveal>
+  <div class="field"><label for="name">Your name</label><input id="name" name="name" required maxlength="80" autocomplete="name"></div>
+  <div class="field"><label for="contact">Discord or email</label><input id="contact" name="contact" required maxlength="120"></div>
+  <div class="field"><label for="message">Message</label><textarea id="message" name="message" required maxlength="1500"></textarea></div>
+  <button class="btn btn-primary" type="submit">Send message</button>
+</form>
+<div class="stack" data-reveal style="--i:1">
+  <div class="panel"><h2>Faster answers</h2><p class="muted">Most questions are covered in the FAQ.</p><a class="btn btn-ghost" href="/faq">Read the FAQ</a></div>
+  {% if discord_url %}<div class="panel"><h2>Join the community</h2><p class="muted">Chat with us and other members on Discord.</p><a class="btn btn-ghost" href="{{ discord_url }}" target="_blank" rel="noopener">{{ icon('discord') }}Open Discord</a></div>{% endif %}
+</div></div>
+{% endblock %}

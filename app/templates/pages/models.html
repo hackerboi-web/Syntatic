@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% from "_macros.html" import head, field, kind_label %}
+{% block content %}
+{{ head("Orbitix Models", "Every model has its own personality, strengths and instructions. Pick the one that fits the job.", "Orbitix AI", "/orbitix/chat") }}
+<div class="grid">
+{% for m in models %}
+  <article class="card lift" data-reveal style="--i:{{ loop.index0 % 3 }}">
+    <h2>{{ icon(m.icon,'i-lg') }}{{ m.name }}</h2>
+    <div class="chips"><span class="chip">{{ kind_label(m.kind.value) }}</span><span class="chip">{{ m.speed }}</span>{% if m.access.value == 'account' %}<span class="chip gold">Free account</span>{% endif %}{% if not registry.available(m) %}<span class="chip">Not configured</span>{% endif %}</div>
+    <p>{{ m.tagline }}</p>
+    <a class="btn btn-ghost" href="/orbitix/models/{{ m.slug }}">Read the guide {{ icon('arrow-right','arrow') }}</a>
+  </article>
+{% endfor %}
+</div>
+<section class="section"><h2 style="margin-bottom:var(--s-4)">Quick chooser</h2>
+<div class="table-wrap"><table><tr><th>I want to</th><th>Use</th></tr>
+{% for want, slug in [('Get a fast answer','spark'),('Write, explain or code day to day','core'),('Solve something hard or plan carefully','prime'),('Ask about a picture or screenshot','vision'),('Turn text into speech','voice'),('Turn speech into text','listen')] %}
+{% if registry.get(slug) %}<tr><td>{{ want }}</td><td><a class="link" href="/orbitix/models/{{ slug }}">{{ registry.get(slug).name }}</a></td></tr>{% endif %}{% endfor %}
+</table></div></section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% from "_macros.html" import head, field, kind_label %}
+{% block content %}
+{{ head("Discord Services", "Custom bots built to order, with subscriptions and dashboards.") }}
+<div class="grid">
+{% for ic,t,d in [('shield','Moderation','Auto-mod, logging, warnings and appeals.'),('ticket','Tickets and support','Private ticket channels, transcripts and staff tools.'),('coins','Economy and games','Currencies, shops, leaderboards and mini-games.'),('music','Music','Queue, playlists and controls.'),('user-plus','Welcome and roles','Greetings, reaction roles and onboarding.'),('layout','Dashboards','A web dashboard to configure your bot without commands.')] %}
+<article class="card lift" data-reveal style="--i:{{ loop.index0 % 3 }}">{{ icon(ic,'i-lg') }}<h2>{{ t }}</h2><p>{{ d }}</p></article>
+{% endfor %}
+</div>
+<section class="section"><h2 style="margin-bottom:var(--s-4)">How it works</h2>
+<ol class="steps prose"><li>Send us a short brief using the order form.</li><li>We reply on Discord with a quote and timeline.</li><li>You test the bot in your server and request changes.</li><li>We host it and keep it updated on a subscription.</li></ol>
+<a class="btn btn-primary btn-lg" href="/discord/order">Order a bot {{ icon('arrow-right','arrow') }}</a></section>
+{% endblock %}

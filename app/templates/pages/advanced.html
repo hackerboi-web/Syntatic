@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% from "_macros.html" import head %}
+{% block content %}
+{{ head("Orbitix Advanced", "Tune the model, add your own instructions and see exactly what each Orbitix model is told.") }}
+<div class="adv">
+  <aside class="panel" data-reveal>
+    <div class="field"><label for="adv-model">Model</label><div class="dd" id="model-dd" data-select="model" data-kind="chat" style="display:block"></div><p class="hint" id="model-info"></p></div>
+    <div class="field"><label for="temp">Creativity <span class="adv-val" id="temp-v">0.6</span></label><input type="range" id="temp" min="0" max="1.5" step="0.05" value="0.6"><p class="hint">Low is focused and consistent. High is more varied.</p></div>
+    <div class="field"><label for="topp">Top P <span class="adv-val" id="topp-v">1</span></label><input type="range" id="topp" min="0.1" max="1" step="0.05" value="1"></div>
+    <div class="field"><label for="maxt">Max reply length <span class="adv-val" id="maxt-v">2048</span> tokens</label><input type="range" id="maxt" min="128" max="8192" step="128" value="2048"></div>
+    <div class="field"><label for="sys">Your extra instructions</label><textarea id="sys" maxlength="2000" placeholder="e.g. Always answer in British English. Keep answers under 3 sentences."></textarea><p class="hint">Added after the model's built-in instructions.</p></div>
+    <button class="btn btn-ghost btn-sm" id="show-sys" type="button" aria-expanded="false">{{ icon('eye','i-sm') }}Show built-in instructions</button>
+    <pre class="sys" id="built-in" hidden style="margin-top:var(--s-3)"></pre>
+  </aside>
+  <div class="chat-app" data-reveal style="--i:1">{% set mode = 'adv' %}{% include "partials/chat.html" %}</div>
+</div>
+{% endblock %}
+{% block data %}<script type="application/json" id="data-systems">{{ systems|tojson }}</script>{% endblock %}

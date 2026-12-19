@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% from "_macros.html" import head, field, kind_label %}
+{% block content %}
+{{ head("Roblox Resources", "Copy-ready Luau snippets. Paste them into a Script in Roblox Studio.") }}
+<div class="stack">
+{% for it in items %}
+<article class="panel" data-reveal>
+  <div class="cluster" style="justify-content:space-between;margin-bottom:var(--s-2)"><h2 style="margin:0;font-size:var(--t-xl)">{{ it.title }}</h2><span class="chip">{{ it.tag }}</span></div>
+  <p class="muted">{{ it.desc }}</p>
+  <div class="code"><button class="btn btn-ghost btn-sm copy" type="button" data-copy-target="code-{{ loop.index }}">{{ icon('copy','i-sm') }}Copy</button><pre id="code-{{ loop.index }}"><code>{{ it.code }}</code></pre></div>
+</article>{% endfor %}
+</div>
+{% endblock %}

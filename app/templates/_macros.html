@@ -1,0 +1,21 @@
+{% macro head(title, sub='', crumb='', crumb_url='/') %}
+<header class="page-head" data-reveal>
+  {% if crumb %}<nav class="crumbs" aria-label="Breadcrumb"><a href="{{ crumb_url }}">{{ crumb }}</a>{{ icon('chevron-right','i-sm') }}<span aria-current="page">{{ title }}</span></nav>{% endif %}
+  <h1>{{ title }}</h1>
+  {% if sub %}<p>{{ sub }}</p>{% endif %}
+</header>
+{% endmacro %}
+
+{% macro field(id, label, type='text', hint='', required=False, attrs='') %}
+<div class="field"><label for="{{ id }}">{{ label }}</label><input id="{{ id }}" name="{{ id }}" type="{{ type }}" {{ 'required' if required }} {{ attrs|safe }}>{% if hint %}<p class="hint">{{ hint }}</p>{% endif %}</div>
+{% endmacro %}
+
+{% macro kind_label(kind) %}{{ {'chat':'Text','vision':'Images','tts':'Speech out','stt':'Speech in'}.get(kind, kind) }}{% endmacro %}
+
+{% macro price(p) %}{% if p %}<span class="price set">{{ p }}</span>{% else %}<span class="price">Price on request</span>{% endif %}{% endmacro %}
+
+{% macro offer(item) %}
+<div class="offer-row" data-reveal>{{ icon(item.icon) }}<div><h3>{{ item.name }}</h3><p>{{ item.text }}</p></div>{{ price(item.price) }}</div>
+{% endmacro %}
+
+{% macro steps(items) %}<ol class="steps prose">{% for t in items %}<li>{{ t }}</li>{% endfor %}</ol>{% endmacro %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1 data-reveal>Welcome to <span>Syntatic</span></h1>
+    <p class="lead" data-reveal style="--i:1">{{ site.tagline }} Chat with Orbitix, order a bot, or book handmade cards, a photo booth and personalised gifts.</p>
+    <div class="hero-cta" data-reveal style="--i:2">
+      <a class="btn btn-primary btn-lg" href="/orbitix/chat">Open Orbitix {{ icon('arrow-right','arrow') }}</a>
+      <a class="btn btn-ghost btn-lg" href="/discord/order">Order a bot</a>
+    </div>
+    <form class="ask" action="/orbitix/chat" method="get" data-reveal style="--i:3">
+      <label class="sr-only" for="ask">Ask Orbitix</label>
+      <input id="ask" name="q" placeholder="Ask Orbitix anything" autocomplete="off" maxlength="2000" enterkeyhint="send">
+      <button class="btn btn-primary" type="submit" aria-label="Send">{{ icon('send') }}</button>
+    </form>
+  </div>
+  <div class="orbit" aria-label="The six Orbitix models">
+    <div class="orbit-dot"></div>
+    <div class="orbit-core"><img src="{{ asset('img/logo.png') }}" alt="Syntatic" width="160" height="160"></div>
+    {% set ms = models|list %}
+    <div class="ring r1">{% for m in ms[:3] %}<div class="node a{{ loop.index }}"><a href="/orbitix/models/{{ m.slug }}" aria-label="{{ m.name }}">{{ icon(m.icon) }}<span class="tip">{{ m.name }}</span></a></div>{% endfor %}</div>
+    <div class="ring r2">{% for m in ms[3:6] %}<div class="node a{{ loop.index }}"><a href="/orbitix/models/{{ m.slug }}" aria-label="{{ m.name }}">{{ icon(m.icon) }}<span class="tip">{{ m.name }}</span></a></div>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="section" data-reveal>
+  <div class="section-head"><div><h2>Orbitix models</h2></div><p>Each model has its own job and its own instructions. Pick the one that fits.</p></div>
+  <div class="model-list">
+    {% for m in models %}
+    <a class="model-row" href="/orbitix/models/{{ m.slug }}" style="--i:{{ loop.index0 }}">
+      <span class="ico">{{ icon(m.icon) }}</span>
+      <div><h3>{{ m.name }}</h3><p>{{ m.tagline }}</p></div>
+      <span class="chips"><span class="chip">{{ m.speed }}</span>{% if m.access.value == 'account' %}<span class="chip gold">Free account</span>{% endif %}</span>
+      <span class="go">{{ icon('arrow-right') }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head" data-reveal><h2>More from Syntatic</h2></div>
+  {% for t, d, u, l in [
+    ('Discord Services','Custom bots built to order: moderation, tickets, economy, music and web dashboards.','/discord','See what we build'),
+    ('Shems Cards and Invitations','Handmade cards and invitations for every occasion, made to order.','/shems/cards','See the cards'),
+    ('Photo Booth Hire','Selfie pod, seated or standing booth for your event, with every photo printed.','/booth','See the booths'),
+    ('Naylorized Creations','Coasters, slate, glasses and more, engraved or printed just for you.','/naylorized','See what we make'),
+    ('Roblox','Copy-ready Luau snippets for teleports, leaderboards and touch events.','/roblox','Browse snippets')] %}
+  <a class="feature" href="{{ u }}" data-reveal><div><h3>{{ t }}</h3><p>{{ d }}</p></div><span class="go">{{ l }}{{ icon('arrow-right') }}</span></a>
+  {% endfor %}
+</section>
+
+<section class="plus-band" data-reveal>
+  <div><h2>Syntatic Plus</h2><p>Keep ads on and earn a permanent 5% discount on purchases, higher Orbitix limits and early access to new models.</p></div>
+  <a class="btn btn-gold btn-lg" href="/plus">See how it works</a>
+</section>
+{% endblock %}

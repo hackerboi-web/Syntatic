@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% from "_macros.html" import head, field, kind_label %}
+{% block content %}
+{{ head("Speech to Text", "Record your voice or upload a file and get a transcript with Orbitix Listen.", "Orbitix AI", "/orbitix/chat") }}
+<div class="tool">
+  <div class="panel stack" data-reveal>
+    <div><div class="label">Record</div><button class="btn btn-ghost btn-lg" id="rec" type="button">{{ icon('mic') }}<span>Start recording</span></button><p class="hint" id="rec-hint">Your browser asks for microphone access the first time.</p></div>
+    <div><div class="label">Or upload a file</div>
+      <label class="dropzone" id="drop" for="file">{{ icon('upload') }}<strong>Choose an audio file</strong><span class="faint">or drag it here. MP3, WAV, M4A, WebM, up to 25 MB</span></label>
+      <input class="sr-only" id="file" type="file" accept="audio/*,.mp3,.wav,.m4a,.webm,.ogg,.flac"></div>
+    <div id="file-info" class="chip" hidden></div>
+    <div class="row"><div class="field" style="margin:0"><label for="lang">Language <span class="faint">(optional)</span></label><input id="lang" maxlength="5" placeholder="en"></div><div class="field" style="margin:0"><label>Model</label><div class="dd" id="model-dd" data-select="model" data-kind="stt" style="display:block"></div></div></div>
+    <button class="btn btn-primary btn-lg" id="go" type="button" disabled>Transcribe</button>
+  </div>
+  <div class="panel" data-reveal style="--i:1"><h2>Transcript</h2><div id="out" class="muted">Your transcript will appear here.</div>
+    <div class="cluster" id="out-actions" hidden style="margin-top:var(--s-4)"><button class="btn btn-ghost btn-sm" id="copy" type="button">{{ icon('copy','i-sm') }}Copy</button><button class="btn btn-ghost btn-sm" id="save-txt" type="button">{{ icon('download','i-sm') }}Download .txt</button></div></div>
+</div>
+{% endblock %}

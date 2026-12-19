@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% from "_macros.html" import head, field, kind_label %}
+{% block content %}
+{{ head("Upload & Analyze", "Ask Orbitix about images, documents and code files.", "Orbitix AI", "/orbitix/chat") }}
+<div class="tool">
+  <div class="panel stack" data-reveal>
+    <label class="dropzone" id="drop" for="files">{{ icon('cloud-up') }}<strong>Drop files or tap to choose</strong><span class="faint">Up to 3 images (4 MB each), or one text or code file</span></label>
+    <input class="sr-only" id="files" type="file" multiple accept="image/png,image/jpeg,image/webp,image/gif,.txt,.md,.csv,.json,.py,.js,.ts,.html,.css,.log,.xml,.yml,.yaml,.lua,.luau">
+    <div class="thumbs" id="thumbs"></div>
+    <div class="field" style="margin:0"><label for="prompt">What should Orbitix do?</label><textarea id="prompt" maxlength="4000" style="min-height:5.5rem" placeholder="Describe this image. Find bugs in this code. Summarise this document."></textarea></div>
+    <button class="btn btn-primary btn-lg" id="go" type="button" disabled>Analyze</button>
+  </div>
+  <div class="panel" data-reveal style="--i:1"><h2>Result</h2><div id="out" class="muted">The answer will appear here.</div><div id="out-by" class="hint"></div></div>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% from "_macros.html" import head, field, kind_label %}
+{% block content %}
+{{ head("About Syntatic", "One place to build, design, plan and ask.") }}
+<div class="prose" data-reveal>
+<p>Syntatic brings together AI tools, Discord bots, dashboard components and small creative utilities. It is built and run by <strong>{{ site.author }}</strong>.</p>
+<h2>What we make</h2>
+<ul><li><strong>Orbitix AI</strong>: purpose-built models for chat, reasoning, images, speech and transcription.</li><li><strong>Discord Services</strong>: bots built to order.</li><li><strong>Shems Cards and Invitations</strong>: handmade cards and invitations, made to order.</li><li><strong>Photo Booth Hire</strong>: a real photo booth for parties and events.</li><li><strong>Naylorized Creations</strong>: personalised coasters, slate, glasses and more.</li></ul>
+<h2>Principles</h2>
+<ul><li>Private by default: chats and photos stay in your browser.</li><li>Honest AI: models say when they are unsure.</li><li>Simple tools that do one thing well.</li></ul>
+<div class="cluster" style="margin-top:var(--s-5)"><a class="btn btn-ghost" href="/about/tech">Tech stack</a><a class="btn btn-primary" href="/support">Get in touch</a></div>
+</div>
+{% endblock %}

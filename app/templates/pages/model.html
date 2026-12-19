@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% from "_macros.html" import head, field, kind_label %}
+{% set dest = {'chat':'/orbitix/chat','vision':'/orbitix/upload','tts':'/orbitix/tts','stt':'/orbitix/stt'}[m.kind] %}
+{% block content %}
+{{ head(m.name, m.tagline, "Models", "/orbitix/models") }}
+<div class="cluster" style="margin-bottom:var(--s-5)" data-reveal>
+  <a class="btn btn-primary btn-lg" href="{{ dest }}{{ '?model=' ~ m.slug if m.kind == 'chat' }}">Use {{ m.name }} {{ icon('arrow-right','arrow') }}</a>
+  <a class="btn btn-ghost btn-lg" href="/orbitix/models">All models</a>
+</div>
+<div class="cluster" style="margin-bottom:var(--s-6)"><span class="chip">{{ icon('gauge','i-sm') }}{{ m.speed }}</span><span class="chip">{{ m.limits }}</span>{% if m.access == 'account' %}<span class="chip gold">Free account required</span>{% else %}<span class="chip ok">No account needed</span>{% endif %}</div>
+<div class="two">
+  <section class="panel" data-reveal><h2>How to use it</h2><ol class="steps">{% for s in m.how_to %}<li>{{ s }}</li>{% endfor %}</ol></section>
+  <section class="panel" data-reveal style="--i:1"><h2>Try asking</h2><ul class="ul-plain">{% for e in m.examples %}<li>{{ e }}</li>{% endfor %}</ul></section>
+  <section class="panel" data-reveal><h2>Best for</h2><ul class="ul-plain">{% for e in m.best_for %}<li>{{ e }}</li>{% endfor %}</ul></section>
+  <section class="panel" data-reveal style="--i:1"><h2>Not ideal for</h2><ul class="ul-plain">{% for e in m.avoid %}<li>{{ e }}</li>{% endfor %}</ul></section>
+</div>
+{% if spec.system %}
+<section class="panel" style="margin-top:var(--s-4)" data-reveal><h2>Built-in instructions</h2>
+  <p class="muted">This is what {{ m.name }} is told before every conversation. It is part of what makes it different from the other models.</p>
+  <pre class="sys">{{ spec.instructions() }}</pre></section>
+{% endif %}
+{% endblock %}

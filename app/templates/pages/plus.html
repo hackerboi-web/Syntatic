@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% from "_macros.html" import head, field, kind_label %}
+{% block content %}
+{{ head("Syntatic Plus", "Keep ads on. Get more in return.") }}
+<div class="grid" data-reveal>
+  <article class="card">{{ icon('sparkles','i-lg') }}<h2>Orbitix Prime</h2><p>Unlock deep-reasoning chat.</p></article>
+  <article class="card">{{ icon('gauge','i-lg') }}<h2>Higher limits</h2><p>{{ 100 }} chat messages per hour instead of {{ 30 }}.</p></article>
+  <article class="card">{{ icon('percent','i-lg') }}<h2>5% off, forever</h2><p>A permanent discount on every purchase.</p></article>
+</div>
+<section class="section"><h2 style="margin-bottom:var(--s-4)">How to join</h2>
+<ol class="steps prose"><li>Create a free account.</li><li>Leave ads switched on while you use Syntatic.</li><li>Message us on {% if discord_url %}<a class="link" href="{{ discord_url }}" target="_blank" rel="noopener">Discord</a>{% else %}Discord{% endif %} or the <a class="link" href="/support">Support page</a> and we will upgrade your account.</li></ol>
+<a class="btn btn-primary btn-lg" href="/login?mode=register">Create account</a></section>
+{% endblock %}

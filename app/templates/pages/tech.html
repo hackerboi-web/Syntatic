@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% from "_macros.html" import head, field, kind_label %}
+{% block content %}
+{{ head("Tech Stack", "Small, fast and easy to host.", "About", "/about") }}
+<div class="table-wrap" data-reveal><table>
+<tr><th>Layer</th><th>What we use</th></tr>
+<tr><td>Backend</td><td>Python and Flask, with a small model registry that can mix AI providers</td></tr>
+<tr><td>Frontend</td><td>Plain HTML, CSS and ES modules. No framework, no build step.</td></tr>
+<tr><td>AI</td><td>Orbitix models currently run on Groq. Other providers can be added in one file.</td></tr>
+<tr><td>Accounts</td><td>SQLite with hashed passwords and CSRF protection</td></tr>
+<tr><td>Icons and fonts</td><td>Lucide, Playfair Display and Inter, served from this site</td></tr>
+
+</table></div>
+<p class="hint" style="margin-top:var(--s-4)">Your chat messages pass through our server to the AI provider to produce a reply. We do not store them.</p>
+{% endblock %}

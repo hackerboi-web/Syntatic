@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% from "_macros.html" import head, field, kind_label %}
+{% block content %}
+{{ head("Status", "Live service status, checked when you open this page.", "Support", "/support") }}
+<div class="status-list" id="status-list" aria-live="polite">
+  {% for i in range(3) %}<div class="status-row"><span class="skeleton" style="width:.75rem;height:.75rem;border-radius:50%"></span><span class="skeleton" style="height:1.2rem;width:40%"></span></div>{% endfor %}
+</div>
+<div class="cluster" style="margin-top:var(--s-5)"><button class="btn btn-ghost btn-sm" id="refresh" type="button">{{ icon('refresh','i-sm') }}Check again</button><span class="hint" id="checked"></span></div>
+{% endblock %}
